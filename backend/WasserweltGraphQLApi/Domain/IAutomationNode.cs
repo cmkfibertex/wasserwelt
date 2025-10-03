@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace WasserweltGraphQLApi.Domain
+namespace WasserweltGraphQLApi.Domain.Components
 {
     public interface IAutomationNode
     {

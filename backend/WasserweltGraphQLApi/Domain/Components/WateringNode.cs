@@ -4,9 +4,9 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace WasserweltGraphQLApi.Domain
+namespace WasserweltGraphQLApi.Domain.Components
 {
-    public class WateringNode
+    public class WateringNode : IGardenComponent 
     {
         public Guid Id { get; set; }
 
