@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using HotChocolate;
 using HotChocolate.AspNetCore;
+using Microsoft.AspNetCore.Mvc.Controllers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,6 +30,8 @@ builder.Services.AddGraphQLServer()
 //         };
 //     });
 
+builder.Services.AddControllers();
+
 
 var app = builder.Build();
 
@@ -38,7 +41,23 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+
+app.MapGet("/debug/routes", (IEnumerable<EndpointDataSource> endpointSources) =>
+{
+    var endpoints = endpointSources.SelectMany(source => source.Endpoints);
+    var routeList = endpoints
+        .OfType<RouteEndpoint>()
+        .Select(e => new
+        {
+            Route = e.RoutePattern.RawText,
+            Methods = e.Metadata.OfType<HttpMethodMetadata>().FirstOrDefault()?.HttpMethods,
+            ControllerAction = e.Metadata.OfType<ControllerActionDescriptor>().FirstOrDefault()?.DisplayName
+        });
+
+    return Results.Json(routeList);
+});
+
+// app.UseHttpsRedirection();
 
 // Map GraphQL endpoint
 app.MapGraphQL();
