@@ -1,0 +1,6 @@
+@WasserweltGraphQLApi_HostAddress = http://localhost:5073
+
+GET {{WasserweltGraphQLApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
